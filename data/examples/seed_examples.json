@@ -1,0 +1,129 @@
+[
+  {
+    "question": "每个部门的平均薪资是多少",
+    "sql": "SELECT dept, AVG(salary) FROM employees GROUP BY dept",
+    "difficulty": "easy",
+    "pattern_tags": ["single_table", "group_by", "aggregation"]
+  },
+  {
+    "question": "桂林门店9月销售额及月环比",
+    "mql": {
+      "metrics": ["销售额"],
+      "dimensions": ["门店"],
+      "filters": [{"dim": "门店", "op": "=", "value": "桂林"}, {"dim": "月份", "op": "=", "value": "9"}],
+      "analysis": ["月环比"]
+    },
+    "difficulty": "medium",
+    "pattern_tags": ["metric_query", "time_comparison", "filter"]
+  },
+  {
+    "question": "不同门店销售额占比是多少",
+    "mql": {
+      "metrics": ["销售额"],
+      "dimensions": ["门店"],
+      "analysis": ["占比"]
+    },
+    "difficulty": "medium",
+    "pattern_tags": ["metric_query", "ratio", "group_by"]
+  },
+  {
+    "question": "8月销售额超500万的门店有多少家",
+    "mql": {
+      "metrics": ["销售额"],
+      "dimensions": ["门店"],
+      "filters": [{"dim": "月份", "op": "=", "value": "8"}],
+      "having": [{"metric": "销售额", "op": ">", "value": 5000000}],
+      "analysis": ["count_distinct"]
+    },
+    "difficulty": "hard",
+    "pattern_tags": ["metric_query", "dynamic_label", "having"]
+  },
+  {
+    "question": "近6个月销售额变化趋势",
+    "mql": {
+      "metrics": ["销售额"],
+      "dimensions": ["月份"],
+      "time_range": {"type": "recent", "value": 6, "unit": "month"},
+      "analysis": ["趋势"]
+    },
+    "difficulty": "medium",
+    "pattern_tags": ["metric_query", "trend", "time_series"]
+  },
+  {
+    "question": "销售额Top10门店",
+    "mql": {
+      "metrics": ["销售额"],
+      "dimensions": ["门店"],
+      "order_by": [{"field": "销售额", "direction": "desc"}],
+      "limit": 10,
+      "analysis": ["排名"]
+    },
+    "difficulty": "easy",
+    "pattern_tags": ["metric_query", "ranking", "top_n"]
+  },
+  {
+    "question": "各城市销售额年同比",
+    "mql": {
+      "metrics": ["销售额"],
+      "dimensions": ["城市"],
+      "analysis": ["年同比"]
+    },
+    "difficulty": "medium",
+    "pattern_tags": ["metric_query", "yoy", "group_by"]
+  },
+  {
+    "question": "桂林门店9月每笔订单明细",
+    "mql": {
+      "metrics": [],
+      "dimensions": ["订单ID", "订单日期", "订单金额", "商品名称"],
+      "filters": [{"dim": "门店", "op": "=", "value": "桂林"}, {"dim": "月份", "op": "=", "value": "9"}],
+      "analysis": ["明细"]
+    },
+    "difficulty": "easy",
+    "pattern_tags": ["detail_query", "filter"]
+  },
+  {
+    "question": "销售额最高的门店是哪个",
+    "mql": {
+      "metrics": ["销售额"],
+      "dimensions": ["门店"],
+      "order_by": [{"field": "销售额", "direction": "desc"}],
+      "limit": 1,
+      "analysis": ["极值"]
+    },
+    "difficulty": "easy",
+    "pattern_tags": ["metric_query", "extreme", "top_1"]
+  },
+  {
+    "question": "8月销售额为什么涨了",
+    "mql": {
+      "metrics": ["销售额"],
+      "dimensions": ["商品类目", "门店"],
+      "filters": [{"dim": "月份", "op": "=", "value": "8"}],
+      "analysis": ["归因"]
+    },
+    "difficulty": "hard",
+    "pattern_tags": ["attribution", "vertical"]
+  },
+  {
+    "question": "各商品类目的订单量和客单价",
+    "mql": {
+      "metrics": ["订单量", "客单价"],
+      "dimensions": ["商品类目"],
+      "analysis": []
+    },
+    "difficulty": "easy",
+    "pattern_tags": ["metric_query", "multi_metric", "group_by"]
+  },
+  {
+    "question": "南宁和桂林门店销售额对比",
+    "mql": {
+      "metrics": ["销售额"],
+      "dimensions": ["城市"],
+      "filters": [{"dim": "城市", "op": "in", "value": ["南宁", "桂林"]}],
+      "analysis": ["对比"]
+    },
+    "difficulty": "medium",
+    "pattern_tags": ["metric_query", "comparison", "filter"]
+  }
+]

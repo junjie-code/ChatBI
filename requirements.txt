@@ -1,0 +1,56 @@
+# ============================================================
+# requirements.txt
+# 项目依赖清单
+#
+# 安装方式: pip install -r requirements.txt
+# ============================================================
+
+# ==================== Web 框架 ====================
+# FastAPI: 现代、快速的 Web 框架
+fastapi>=0.100.0
+# Uvicorn: ASGI 服务器，用于运行 FastAPI
+uvicorn>=0.23.0
+# Pydantic: 数据验证库（FastAPI 依赖）
+pydantic>=2.0.0
+
+# ==================== 向量数据库 ====================
+# ChromaDB: 开源向量数据库，用于 Few-shot 示例检索
+chromadb>=0.4.0
+# Sentence Transformers: 文本向量化模型
+sentence-transformers>=2.2.0
+
+# ==================== 数据库驱动 ====================
+# PyMySQL: MySQL 数据库驱动
+pymysql>=1.1.0
+# psycopg2: PostgreSQL 数据库驱动（可选）
+# psycopg2-binary>=2.9.0
+
+# ==================== 配置管理 ====================
+# PyYAML: YAML 配置文件解析
+pyyaml>=6.0
+
+# ==================== LLM 相关 ====================
+# OpenAI: OpenAI API 客户端（可选，用于真实 LLM）
+# openai>=1.0.0
+# httpx: HTTP 客户端（用于调用 LLM API）
+httpx>=0.24.0
+
+# ==================== 数据处理 ====================
+# Pandas: 数据处理库（可选，用于结果分析）
+# pandas>=2.0.0
+# NumPy: 数值计算库
+# numpy>=1.24.0
+
+# ==================== 测试 ====================
+# pytest: 测试框架
+pytest>=7.0.0
+# pytest-asyncio: 异步测试支持
+pytest-asyncio>=0.21.0
+
+# ==================== 开发工具 ====================
+# black: 代码格式化
+# black>=23.0.0
+# isort: import 排序
+# isort>=5.12.0
+# mypy: 类型检查
+# mypy>=1.0.0

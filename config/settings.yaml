@@ -1,0 +1,92 @@
+# ============================================================
+# 全局配置文件 - settings.yaml
+# 包含模型配置、数据库连接、ChromaDB 路径等全局设置
+# ============================================================
+
+# LLM 模型配置
+# 用于意图解析和结果解读的大语言模型设置
+llm:
+  # 模型提供商: deepseek / qwen / openai
+  provider: "deepseek"
+  # 模型名称
+  model_name: "deepseek-chat"
+  # API 密钥 (建议使用环境变量: ${DEEPSEEK_API_KEY})
+  api_key: "your-api-key-here"
+  # API 基础 URL
+  base_url: "https://api.deepseek.com/v1"
+  # 温度参数: 0-1, 越低越确定性, 意图解析建议用低温度
+  temperature: 0.1
+  # 最大输出 token 数
+  max_tokens: 2048
+  # 请求超时时间(秒)
+  timeout: 30
+
+# Embedding 模型配置
+# 用于 Few-shot 示例检索的向量化模型
+embedding:
+  # 模型名称: 推荐使用中文优化的 embedding 模型
+  model_name: "BAAI/bge-large-zh-v1.5"
+  # 模型缓存目录
+  cache_dir: "./models/embedding"
+  # 向量维度 (bge-large-zh 为 1024 维)
+  dimension: 1024
+
+# ChromaDB 向量数据库配置
+# 用于存储和检索 Few-shot 示例
+chroma_db:
+  # 持久化存储路径
+  path: "./data/chroma_db"
+  # Collection 名称
+  collection_name: "nl2mql_examples"
+  # 相似度度量方式: cosine / l2 / ip
+  distance_metric: "cosine"
+
+# 数据库连接配置
+# 支持多种数仓引擎
+database:
+  # 数据库类型: doris / mysql / postgresql / clickhouse
+  type: "mysql"
+  # 连接信息
+  host: "localhost"
+  port: 3306
+  username: "root"
+  password: "your-password"
+  database: "data_warehouse"
+  # 连接池配置
+  pool_size: 10
+  max_overflow: 20
+  # 查询超时时间(秒)
+  query_timeout: 30
+
+# 语义层配置文件路径
+semantic_layer:
+  config_path: "./config/semantic_config.yaml"
+
+# Few-shot 示例配置
+few_shot:
+  # 种子示例文件路径
+  seed_file: "./data/examples/seed_examples.json"
+  # 检索返回的示例数量
+  top_k: 5
+  # 相似度阈值 (低于此值的示例不返回)
+  similarity_threshold: 0.5
+
+# API 服务配置
+server:
+  host: "0.0.0.0"
+  port: 8000
+  # 是否开启调试模式
+  debug: false
+  # 是否开启 CORS
+  cors_enabled: true
+  cors_origins:
+    - "*"
+
+# 日志配置
+logging:
+  # 日志级别: DEBUG / INFO / WARNING / ERROR
+  level: "INFO"
+  # 日志格式
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  # 日志文件路径 (为空则只输出到控制台)
+  file: "./logs/app.log"
